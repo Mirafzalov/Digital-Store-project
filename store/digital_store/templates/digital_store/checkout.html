@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% load static %}
+
+{% block header %}
+{% endblock header %}
+
+
+{% block main %}
+<main>
+    <div class="content">
+        <div class="container">
+            <h2 class="checkout_title">Оформление заказа</h2>
+
+            <div class="checkout_content">
+                <div class="checkout_form">
+                    <h2 class="address_title">1. Адрес получения товара</h2>
+                    <form action="{% url 'payment' %}" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="block_input">
+                            <div class="form-group">
+                                <h2>Регион</h2>
+                                {{ form.region }}
+                            </div>
+                            <div class="form-group">
+                                <h2>Город</h2>
+                                {{ form.city }}
+                            </div>
+                        </div>
+
+                        <div class="block_input">
+                            <div class="form-group">
+                                <h2>Адрес</h2>
+                                {{ form.address }}
+                            </div>
+                            <div class="form-group">
+                                <h2>Номер телефона</h2>
+                                {{ form.phone }}
+                            </div>
+                        </div>
+                        <div class="form-group" style="textarea: resize: none;">
+                           <h2>Комментрия к заказу</h2>
+                                {{ form.comment }}
+                        </div>
+
+                        <div class="checkout_form_user">
+                            <h2 class="address_title">2. Данные получателя товара</h2>
+                            <div class="block_input">
+                                <div class="form-group">
+                                    <h2>Ваша имя</h2>
+                                {{ form.first_name }}
+                                </div>
+                                <div class="form-group">
+                                    <h2>Ваша фамилия</h2>
+                                {{ form.last_name }}
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <h2>Ваша почта</h2>
+                                {{ form.email }}
+                            </div>
+                        </div>
+                        <button class="btn-order" type="submit">Оформить заказ</button>
+                    </form>
+                </div>
+
+                <div class="check">
+                    <h2 class="address_title">Информация об оплате</h2>
+                    <div class="order_check_info">
+
+
+                        {% for p_cart in products_cart %}
+                        <div class="count_price">
+                            <p>{{ p_cart.product.title }}</p>
+                            <div class="price_count">
+                                <p class="info_count_price"><span class="count_col">Количество: </span>{{ p_cart.quantity }}</p>
+                                <p class="info_count_price"><span class="count_col"> Итого: </span>{{ p_cart.get_total_price|intcomma }}sum</p>
+                            </div>
+                        </div>
+                        <div class="line_down_check"></div>
+                        {% endfor %}
+
+                        <h2 class="pay_title">Сумма оплаты: {{ cart.cart_total_price|intcomma }} sum</h2>
+
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock main %}

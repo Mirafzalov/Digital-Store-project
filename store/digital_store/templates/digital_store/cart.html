@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% load static %}
+
+{% block header %}
+
+{% endblock header %}
+
+
+{% block main %}
+<main>
+
+    <div class="content">
+        <div class="container">
+            <div class="my_card_orders">
+                <h3>Моя Корзина</h3>
+            </div>
+
+            <div class="total_products_price">
+                <p class="total_products_cart"><span>Общее количество: </span>{{ cart_quantity }}</p>
+                {% if products_cart %}
+                <p class="total_price_cart"><span>Общая стоимость: </span>{{ cart_price|intcomma }} sum</p>
+                {% endif %}
+            </div>
+            <ul class="list_card_orders ">
+                {% for p_cart in products_cart %}
+                <li class="order  order_cart">
+                    <div class="info">
+                        <a href="{{ p_cart.product.get_absolute_url }}">
+                            <img class="order_cart_img" src="{{ p_cart.product.first_photo }}" alt="">
+                        </a>
+                        <div class="info_order">
+                            <h4 class="product_title">{{ p_cart.product.title }}</h4>
+                            <div class="color_quantity">
+                                <div class="color"><p>Цвет: </p> <span>{{ p_cart.product.color_name }}</span></div>
+
+                                <div class="quantity"><p>Кол-во:</p> <span>{{ p_cart.quantity }}</span>
+
+                                    <div class="quantity_arrow">
+
+                                        <a href="{% url 'action_cart' p_cart.product.slug 'add' %}">
+                                            <img data-product="id" data-action="add" class="chg-quantity update-cart"
+                                                 src="{% static 'image/icons/arrow-up.png' %}" alt="">
+                                        </a>
+
+                                        <a href="{% url 'action_cart' p_cart.product.slug 'delete' %}">
+                                            <img data-product="id" data-action="remove" class="chg-quantity update-cart"
+                                                 src="{% static 'image/icons/arrow-down.png' %}" alt="">
+                                        </a>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="price_cart">
+                        <p class="product_price_title">Стоимость</p>
+                        <p class="product_price">{{ p_cart.product.get_price|intcomma }} сум
+                        </p>
+
+                        {% if p_cart.product.discount %}
+                        <span class="product_old_price">{{ p_cart.product.price|intcomma }} сум</span>
+                        <small class="cart_discount">-{{ p_cart.product.discount }} %
+                        </small>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="data_add">
+                        <p class="product_data">Дата добавления</p>
+                        <div class="data"><img src="{% static 'image/icons/clarity_date-line.svg' %}" alt="">
+                            <span>{{ p_cart.added_at|date:"d.m.Y H:i" }}</span>
+                        </div>
+                    </div>
+                    <div class="price_cart">
+                        <p class="product_price_title">Итого</p>
+                        <p class="product_price">{{ p_cart.get_total_price|intcomma }} сум</p>
+                    </div>
+
+
+                </li>
+                {% endfor %}
+
+            </ul>
+
+            <div class="order_btns">
+                {% if products_cart %}
+                <a href="{% url 'clear_cart' %}" class="btn_order">Очистить корзину</a>
+
+                <form action="{% url 'checkout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn_order">Оформить заказ</button>
+                    {% endif %}
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+{% endblock main %}
+
+

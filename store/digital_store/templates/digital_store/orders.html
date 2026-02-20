@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% load static %}
+
+{% block header %}
+{% endblock header %}
+
+
+{% block main %}
+<main>
+
+
+    <div class="content_order">
+        <div class="my_orders">
+            <h3>Мои заказы</h3> <img src="{% static 'image/icons/errow_right.svg' %}" alt="" class="errow_down">
+        </div>
+
+        {% if orders %}
+        {% for order in orders %}
+
+        <ul class="list_orders active">
+            {% for product in order.products.all %}
+            <h4 class="order_price">Сумма заказа: {{ order.price|intcomma }} sum</h4>
+            <li class="order  order_cart">
+                <div class="info">
+                    <a href="">
+                        <img class="order_cart_img" src="{{ product.photo }}" alt="">
+                    </a>
+                    <div class="info_order">
+                        <h4 class="product_title">{{ product.name }}</h4>
+                        <div class="color_quantity">
+                            <div class="color"><p>Цена:</p> <span>{{ product.price|intcomma }}</span></div>
+
+                            <div class="quantity"><p>Кол-во:</p> <span>{{ product.quantity }}</span>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="data_add">
+                    <p class="product_data">Дата добавления</p>
+                    <div class="data"><img src="{% static 'image/icons/clarity_date-line.svg' %}" alt="">
+                        <span>{{ order.created_at|date:"d.m.Y H:i" }}</span>
+                    </div>
+                </div>
+                <div class="price_cart">
+                    <p class="product_price_title">На сумму</p>
+                    <p class="product_price">{{ product.total_price|intcomma }} sum
+                    </p>
+                </div>
+
+            </li>
+            <hr>
+            {% endfor %}
+
+
+        </ul>
+        {% endfor %}
+        {% endif %}
+
+    </div>
+
+    <div class="content_connect">
+        <p class="content_top_text">Привязка к аккаунтам соцсетей</p>
+        <p class="content_midle_text">Вы можете связать свой профиль с профилями в социальных сетях и сервисах:</p>
+        <div class="list_mail">
+            <img src="../image/icons/tg.svg" alt="">
+            <img src="../image/icons/insta.svg" alt="">
+            <img src="../image/icons/fb.svg" alt="">
+            <img src="../image/icons/google.svg" alt="">
+        </div>
+
+    </div>
+</main>
+{% endblock main %}

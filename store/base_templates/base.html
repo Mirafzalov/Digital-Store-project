@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+
+
+    {% include 'components/_style.html' %}
+
+</head>
+
+<body>
+
+<!-- header start -->
+
+<header>
+    <div class="nav__header">
+        <div class="container">
+            <div class="nav_info">
+                <div class="nav_left">
+                    <div class="languege">
+                        <!--                        <select name="brend" class="filter_lang">-->
+                        <!--                            <option value="Samsung"><a href="" class="lang">Ру</a></option>-->
+                        <!--                            <option value="Apple"><a href="" class="lang">En</a></option>-->
+                        <!--                        </select>-->
+                    </div>
+                    <div class="city">
+                        <!--                        <select name="brend" class="filter_city">-->
+                        <!--                            <option value="Samsung"><a href="" class="lang">Ташкент</a></option>-->
+                        <!--                            <option value="Apple"><a href="" class="lang">Самарканд</a></option>-->
+                        <!--                        </select>-->
+                    </div>
+
+                </div>
+                <div class="nav_right">
+                    {% if not request.user.is_authenticated %}
+                    <a href="{% url 'login' %}">Вход</a>
+                    <a href="{% url 'register' %}">Регистрация</a>
+                    {% else %}
+                    <a href="{% url 'logout' %}">Выход</a>
+                    {% endif %}
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Каталог и поиск-->
+    {% include 'components/_nav.html' %}
+
+    <!--Категории-->
+    {% include 'components/_categories.html' %}
+
+    {% block header %}
+    {% include 'components/_baner.html' %}
+    {% endblock header %}
+
+</header>
+<!-- header end -->
+
+
+<!-- Main start -->
+{% block main %}
+
+{% endblock main %}
+<!-- Main end -->
+
+
+<!-- Footer start -->
+{% include 'layouts/_footer.html' %}
+<!-- Footer end -->
+
+
+{% include 'components/_scripts.html' %}
+</body>
+
+</html>
